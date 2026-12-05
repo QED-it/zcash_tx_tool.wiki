@@ -7,25 +7,18 @@ You'll need to click Run workflow, and set the configurations you want to use.
 By default we connect to our zebra node, and use the "latest" tx-tool docker image from its <a href="https://eu-central-1.console.aws.amazon.com/ecr/repositories/public/496038263219/tx-tool?region=eu-central-1">ECR repo</a>.</p>
 
 <h2>Connecting to the Public ZSA Testnet</h2>
-<p>We've made it easy to test the Zcash Shielded Assets (ZSA) and Swaps functionality by connecting directly to our public Zebra nodes, hosted by QEDIT on AWS.</p>
-<p>The following endpoints are available:</p>
+<p>We've made it easy to test the Zcash Shielded Assets (ZSA) functionality by connecting directly to our public Zebra nodes, hosted by QEDIT on AWS.</p>
+<p>The following endpoint is available:</p>
 
 Endpoint | URL
 -- | --
-ZSA Testnet | https://dev.zebra.zsa-test.net
-ZSA Swaps Testnet | https://dev.zebra-swaps.zsa-test.net
+ZSA Testnet | https://rpc.test-zsa.org
 
 
 <h3>Environment Variables</h3>
 <p>Set the following environment variables before running your test scenarios:</p>
 <pre><code class="language-bash"># For the ZSA testnet
-export ZCASH_NODE_ADDRESS=dev.zebra.zsa-test.net
-export ZCASH_NODE_PORT=443
-export ZCASH_NODE_PROTOCOL=https
-</code></pre>
-<p>Or, to connect to the ZSA Swaps testnet:</p>
-<pre><code class="language-bash"># For the ZSA Swaps testnet
-export ZCASH_NODE_ADDRESS=dev.zebra-swaps.zsa-test.net
+export ZCASH_NODE_ADDRESS=rpc.test-zsa.org
 export ZCASH_NODE_PORT=443
 export ZCASH_NODE_PROTOCOL=https
 </code></pre>
@@ -33,7 +26,7 @@ export ZCASH_NODE_PROTOCOL=https
 <pre><code class="language-bash">cargo run --release --package zcash_tx_tool --bin zcash_tx_tool test-orchard-zsa
 </code></pre>
 <h3>Example Output</h3>
-<pre><code>Using NetworkConfig: node_address = dev.zebra.zsa-test.net ; node_port = 443 ; protocol = https
+<pre><code>Using NetworkConfig: node_address = rpc.test-zsa.org ; node_port = 443 ; protocol = https
 2025-05-08T08:07:23.864492Z  INFO zcash_tx_tool::components::transactions: Starting sync from height 1
 ...
 2025-05-08T08:08:58.961625Z  INFO zcash_tx_tool::commands::test_balances: === Balances after burning ===
